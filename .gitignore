@@ -1,0 +1,173 @@
+
+# ==========================================
+# Python
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+wheels/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# ==========================================
+# Virtual Environments
+# ==========================================
+venv/
+.venv/
+env/
+ENV/
+virtualenv/
+.python-version
+
+# ==========================================
+# Environment Variables & Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+secrets/
+credentials.json
+service-account*.json
+*api_key*
+*secret*
+
+# ==========================================
+# Jupyter Notebooks
+# ==========================================
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ==========================================
+# Logs & Runtime Files
+# ==========================================
+*.log
+logs/
+log/
+*.pid
+*.seed
+*.out
+*.err
+
+# ==========================================
+# GenAI / LLM / Agentic AI
+# ==========================================
+.openai/
+.cache/
+.cache_huggingface/
+huggingface_cache/
+transformers_cache/
+model_cache/
+models/
+*.gguf
+*.safetensors
+*.bin
+
+# Agent execution / temporary state
+.agent/
+.agent_state/
+.agent_cache/
+agent_logs/
+agent_runs/
+checkpoints/
+sessions/
+tmp/
+temp/
+
+# ==========================================
+# RAG / Vector Databases
+# ==========================================
+chroma_db/
+chroma/
+faiss_index/
+vector_store/
+vector_db/
+qdrant_storage/
+lancedb/
+weaviate_data/
+milvus_data/
+*.faiss
+*.index
+
+# ==========================================
+# Data & Datasets
+# ==========================================
+data/raw/
+data/processed/
+datasets/
+uploads/
+downloads/
+
+# ==========================================
+# LangChain / LangGraph
+# ==========================================
+.langchain/
+.langgraph/
+langgraph_cache/
+
+# ==========================================
+# Database Files
+# ==========================================
+*.db
+*.sqlite
+*.sqlite3
+
+# ==========================================
+# Testing & Coverage
+# ==========================================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+test-results/
+
+# ==========================================
+# Type Checking / Linting
+# ==========================================
+.mypy_cache/
+.dmypy.json
+.pyre/
+.ruff_cache/
+.pytype/
+
+# ==========================================
+# IDEs & Editors
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# OS Junk
+# ==========================================
+Desktop.ini
+$RECYCLE.BIN/
+
+# ==========================================
+# Docker / Deployment
+# ==========================================
+.docker/
+docker-data/
+
+# ==========================================
+# Miscellaneous
+# ==========================================
+*.bak
+*.tmp
+*.temp
+*.orig
+*.rej
