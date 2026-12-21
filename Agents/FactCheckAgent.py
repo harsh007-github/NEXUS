@@ -29,17 +29,14 @@ class FactCheckAgent:
                 ),
             ]
         ).partial(format_instructions=self.parser.get_format_instructions())
-        self.chain = prompt | llm | self.parser
+        self.chain = prompt | llm
 
     def FactCheck(self, search_output: SearchOutput, summary: SummarizerOutput) -> FactCheckOutput:
         formatted_sources = (
             "\n".join(f"- {source}" for source in search_output.sources) or "None provided"
         )
-        return self.chain.invoke(
-            {
-                "query": search_output.query,
-                "summary": summary.summary,
-                "reference_context": search_output.detailed_answer,
-                "sources": formatted_sources,
-            }
-        )
+        chunks = []
+        for chunk in self.chain.stream({"query": search_output.query,"summary": summary.summary,"reference_context": search_output.detailed_answer,"sources": formatted_sources,}):
+            chunks.append(chunk.content)
+        full_text = "".join(chunks)    
+        return self.parser.parse(full_text)

@@ -20,7 +20,12 @@ class SearchAgent:
                 ("human", "Research Query: {query}"),
             ]
         ).partial(format_instructions=self.parser.get_format_instructions())
-        self.chain = prompt | llm | self.parser
+        self.chain = prompt | llm
 
     def search(self, userQuery: str) -> SearchOutput:
-        return self.chain.invoke({"query": userQuery})
+        chunks = []
+        for chunk in self.chain.stream({"query": userQuery}):
+            if chunk.content:
+                chunks.append(chunk.content)
+        full_text = "".join(chunks)
+        return self.parser.parse(full_text)

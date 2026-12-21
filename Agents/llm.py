@@ -7,7 +7,7 @@ load_dotenv()
 
 @lru_cache(maxsize=8)
 def get_llm(
-    model: str = "nvidia/nemotron-3-ultra-550b-a55b",
+    model: str = "nvidia/nemotron-3.5-super-vl-120b-a12b",
     temperature: float = 0.2,
     top_p: float = 0.95,
     max_tokens: int = 16384,

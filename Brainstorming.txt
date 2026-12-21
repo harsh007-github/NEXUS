@@ -6,8 +6,29 @@ Summarizer agent
 Output will then merged by the orchestrator
 
 CLI Now Streamlit later deployment even later
+Version-1:- 
 
-Langchain Fundamentals:-
+Issues Faced:-
+1. LLM is intialized at one place how do we make it sharable across agents since every agent is 
+in our case is sharing the same llm model. One way is by injecting it as a parameter, second is by
+initializing a different instance of the llm each with each agent.
+The solution to this was to create a separate file which contains the model and then that file is shared 
+among each agent.
+
+Merit:- No duplicacy of code since model boilerplate is written once, works fine even when the
+number of agents scale. Easier to change the model by simply changing name at one place and can even change
+the provider from nvidia to openai or gemini etc.
+
+lru_chache decorator is used with getllm is due to the fact that each agent will call the getllm() 
+with the same parameter and all will share the same instance 
+of the model rather then creating diff ones
+
+2. Since the response may be large sometimes it is and simply waiting for the whole output from one llm call and passing it to other
+may result in timeouts from the vendor's end let's try stream instead() of invoke() in the chain.
+Altough stream is not serving it's purpose it's still better than invoke and has less chances of response timeout.
+
+
+Langchain Fundamentals(*For revision purposes*):-
 
     1. langchain_core:- runnable interfaces(invoke, batch(process input in given batch sizes),
        stream(get tokens as they arrive)). Almost every single langchain component implements the runnable
@@ -36,15 +57,3 @@ Langchain Fundamentals:-
         a system prompt, and supporting infrastructure — a checkpointer (short-term memory per thread),
          a store (long-term memory across threads), 
          and middleware (hooks for summarizing, human approval, dynamic prompts).
-
-
-Issues Faced:-
-1. LLM is intialized at one place how do we make it sharable across agents since every agent is 
-in our case is sharing the same llm model. One way is by injecting it as a parameter, second is by
-initializing a different instance of the llm each with each agent.
-The solution to this was to create a separate file which contains the model and then that file is shared 
-among each agent.
-Merit:- No duplicacy of code since model boilerplate is written once, works fine even when the
-number of agents scale.
-lru_chache decorator is used with getllm is due to the fact that each agent will call the getllm() with the same parameter and all will share
-the same instance of the model rather then creating diff ones
